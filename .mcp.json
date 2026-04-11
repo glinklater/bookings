@@ -3,8 +3,8 @@
     "aspire": {
       "command": "aspire",
       "args": [
-        "agent",
-        "mcp"
+        "mcp",
+        "start"
       ]
     }
   }
