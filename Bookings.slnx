@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yaml" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="Bookings.Api/Bookings.Api.csproj" />
+  <Project Path="Bookings.AppHost/Bookings.AppHost.csproj" />
+  <Project Path="Bookings.Tests/Bookings.Tests.csproj" />
+</Solution>

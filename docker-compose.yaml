@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: "."
+      dockerfile: "Bookings.Api/Dockerfile"
+      target: "final"
+    environment:
+      OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY: in_memory
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://aspire:18889
+      OTEL_EXPORTER_OTLP_TRACES_PROTOCOL: grpc
+      OTEL_SERVICE_NAME: Bookings.Api
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    ports:
+      - 127.0.0.1:8080:8080
+      - 127.0.0.1:8081:8081
+    networks:
+      - bookings
+
+  aspire:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    ports:
+      - 127.0.0.1:18888:18888
+    networks:
+      - bookings
+
+networks:
+  bookings:
+    driver: "bridge"
