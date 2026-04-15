@@ -41,7 +41,7 @@ docker compose up --build
 
 - **Bookings.Api** — ASP.NET Core API. Entry point is `Program.cs`; all service registration (OpenAPI, OpenTelemetry, health checks) lives in `StartupConfiguration.cs` using C# 13 extension blocks.
 - **Bookings.AppHost** — Aspire orchestrator for local dev. Wires the API project with dashboard URLs and health check probes. Not deployed to production.
-- **Bookings.Tests** — NUnit 4 test project (test infrastructure ready, no tests yet).
+- **Bookings.Tests** — NUnit 4 test project with unit and integration tests.
 
 **Key patterns:**
 
@@ -54,7 +54,9 @@ docker compose up --build
 ## Testing
 
 - Framework: NUnit 4.3 with coverlet for coverage
-- No tests exist yet — the project is scaffolded and ready
+- **Unit tests (33):** SQLite-backed tests for all `BookingService` methods and `BookingsTelemetry`, using `TestBookingsDbContext` to strip Npgsql-specific annotations
+- **Integration tests (16):** Full Aspire `DistributedApplicationTestingBuilder` tests against real PostgreSQL, covering all endpoints, capacity enforcement, concurrency, and multi-leg independence
+- Test helpers: `TestData` factory methods in `Bookings.Tests/Unit/Helpers/`
 
 ## Docker
 

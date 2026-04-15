@@ -1,36 +1,43 @@
-namespace Bookings.Api;
+using Bookings.Endpoints;
+using Bookings.Services;
 
-public static class Program
+namespace Bookings;
+
+public class Program
 {
     public static void Main(string[] args)
+    {
+        MainAsync(args).Wait();
+    }
+
+    private static async Task MainAsync(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         builder.AddServiceDefaults();
 
+        // Add services
+        builder.Services
+            .AddSingleton<BookingsTelemetry>()
+            .AddScoped<BookingService>();
+
         var app = builder.Build();
 
+        if (args.Contains(Constants.MigrateFlag))
+        {
+            await app.RunMigrationsAsync();
+            Environment.Exit(0);
+        }
+
+        app.UseDefaultMiddleware();
         app.MapDefaultEndpoints();
 
-        var summaries = new[]
-        {
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-        };
+        // Map endpoints
+        app.MapDepartureEndpoints();
 
-        app.MapGet("/weatherforecast", (HttpContext httpContext) =>
-            {
-                var forecast = Enumerable.Range(1, 5).Select(index =>
-                        new WeatherForecast
-                        {
-                            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                            TemperatureC = Random.Shared.Next(-20, 55),
-                            Summary = summaries[Random.Shared.Next(summaries.Length)]
-                        })
-                    .ToArray();
-                return forecast;
-            })
-            .WithName("GetWeatherForecast");
+        // Seed data
+        await SeedData.SeedAsync(app.Services);
 
-        app.Run();
+        await app.RunAsync();
     }
 }

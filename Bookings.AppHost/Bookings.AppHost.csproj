@@ -9,7 +9,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Bookings.Api\Bookings.Api.csproj" />
+      <ProjectReference Include="../Bookings.Api/Bookings.Api.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.2.2" />
     </ItemGroup>
 
 </Project>
