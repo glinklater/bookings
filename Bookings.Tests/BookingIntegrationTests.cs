@@ -58,7 +58,7 @@ public class BookingIntegrationTests
 
         Assert.That(paged, Is.Not.Null);
         for (int i = 1; i < paged.Items.Count; i++)
-            Assert.That(paged.Items[i].DepartureTime, Is.LessThanOrEqualTo(paged.Items[i - 1].DepartureTime));
+            Assert.That(paged.Items[i].DepartureTime, Is.GreaterThanOrEqualTo(paged.Items[i - 1].DepartureTime));
     }
 
     [Test]

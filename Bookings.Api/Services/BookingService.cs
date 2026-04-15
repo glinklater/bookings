@@ -34,7 +34,7 @@ public partial class BookingService(BookingsDbContext db, BookingsTelemetry tele
                 EF.Functions.Like(d.DestinationPort.Name.ToLower(), pattern.ToLower()));
         }
 
-        query = query.OrderByDescending(d => d.DepartureTime);
+        query = query.OrderBy(d => d.DepartureTime);
 
         var totalCount = await query.CountAsync(cancellationToken);
 
