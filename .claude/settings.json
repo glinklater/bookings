@@ -1,9 +1,9 @@
 {
   "enabledPlugins": {
-    "feature-dev@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": false,
     "hookify@claude-plugins-official": false,
     "security-guidance@claude-plugins-official": true,
-    "code-review@claude-plugins-official": true,
+    "code-review@claude-plugins-official": false,
     "csharp-lsp@claude-plugins-official": true
   }
 }
